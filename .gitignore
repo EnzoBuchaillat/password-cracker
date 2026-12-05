@@ -1,0 +1,16 @@
+# Grosses wordlists (ne pas versionner)
+rockyou.txt
+*.lst
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/
