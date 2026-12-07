@@ -4,11 +4,13 @@
 
 Un outil éducatif, écrit en Python, pour comprendre **comment on casse un mot de passe à partir de son empreinte (hash)**, et surtout **comment on s'en protège**.
 
-Ce projet m'a servi à apprendre Python et à mettre en pratique des notions de cryptographie (hachage SHA-256).
+Ce projet m'a servi à apprendre Python et à mettre en pratique des notions de cryptographie (fonctions de hachage).
 
 ## Comment ça marche
 
 Une fonction de hachage transforme un mot de passe en une empreinte de taille fixe. C'est **à sens unique** : on ne peut pas revenir du hash au mot de passe. La seule façon de « retrouver » un mot de passe, c'est de **deviner** : on hache des candidats et on compare au hash cible.
+
+L'outil **détecte automatiquement l'algorithme** à partir de la longueur du hash cible (32 → MD5, 40 → SHA-1, 64 → SHA-256, 128 → SHA-512), puis hache chaque candidat avec le bon algorithme avant de comparer.
 
 | Attaque | Principe | État |
 | --- | --- | --- |
@@ -17,7 +19,8 @@ Une fonction de hachage transforme un mot de passe en une empreinte de taille fi
 
 ## Fonctionnalités actuelles
 
-- Hachage **SHA-256** d'un mot de passe
+- Support de **plusieurs algorithmes** : MD5, SHA-1, SHA-256, SHA-512
+- **Détection automatique** de l'algorithme selon la longueur du hash cible
 - **Attaque par dictionnaire** à partir d'un fichier texte (une entrée par ligne)
 - Compatible avec les grosses wordlists (lecture en `latin-1` pour éviter les erreurs d'encodage)
 - Message clair selon que le mot de passe est trouvé ou non
@@ -30,13 +33,14 @@ Requis : Python 3.
 python3 cracker.py
 ```
 
-Le programme demande le nom du fichier wordlist, puis teste chaque mot contre le hash cible.
+Le script hache un mot de passe cible, puis teste chaque mot de la wordlist (`wordlist.txt`) contre ce hash. L'algorithme utilisé est déduit automatiquement de la longueur du hash cible.
 
 Un petit fichier `wordlist.txt` est fourni comme exemple. Pour tester sur une vraie wordlist (par exemple `rockyou.txt`), télécharge-la de ton côté : elle n'est pas incluse dans ce dépôt (trop lourde, et c'est une liste de mots de passe réels issus de fuites).
 
 ## Roadmap
 
-- [x] Hachage SHA-256
+- [x] Hachage (MD5, SHA-1, SHA-256, SHA-512)
+- [x] Détection automatique de l'algorithme selon la longueur du hash
 - [x] Attaque par dictionnaire depuis un fichier
 - [ ] Attaque par force brute (génération des combinaisons avec `itertools`)
 - [ ] Mesure et comparaison des temps d'attaque selon la longueur et l'alphabet
