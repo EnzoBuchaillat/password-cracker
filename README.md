@@ -33,7 +33,13 @@ Requis : Python 3.
 python3 cracker.py
 ```
 
-Le script hache un mot de passe cible, puis teste chaque mot de la wordlist (`wordlist.txt`) contre ce hash. L'algorithme utilisé est déduit automatiquement de la longueur du hash cible.
+Le programme demande :
+1. le **hash cible** à casser,
+2. le **nom du fichier wordlist** à utiliser (ex. `wordlist.txt` ou `rockyou.txt`).
+
+Il déduit automatiquement l'algorithme à partir de la longueur du hash, puis teste chaque mot de la liste jusqu'à trouver une correspondance (ou épuiser la liste).
+
+Pour générer un hash de test, tu peux utiliser l'outil compagnon [hash-password](https://github.com/EnzoBuchaillat/hash-password).
 
 Un petit fichier `wordlist.txt` est fourni comme exemple. Pour tester sur une vraie wordlist (par exemple `rockyou.txt`), télécharge-la de ton côté : elle n'est pas incluse dans ce dépôt (trop lourde, et c'est une liste de mots de passe réels issus de fuites).
 
