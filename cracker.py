@@ -12,11 +12,10 @@ def hash_text(texte, hash_length):
     data = texte.encode()
     return algos_by_length.get(hash_length)(data).hexdigest()
 
-password = "password"
+target_hash = input('Entrez le mot de passe hacher : ')
+passwordList = input('Entrez le nom de votre liste de mots de passe : ')
 
-target_hash = hash_text(password, 128)
-
-with open('wordlist.txt', encoding="latin-1") as wordlist:
+with open(passwordList, encoding="latin-1") as wordlist:
     for candidate in wordlist :
         candidate_hash = hash_text(candidate.strip(), len(target_hash))
         if candidate_hash == target_hash:
